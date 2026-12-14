@@ -18,6 +18,8 @@ Plain static site on GitHub Pages. No build step: edit the HTML and push.
 | `assets/site.css`, `assets/site.js` | Shared styles and script |
 | `assets/fonts/` | Self-hosted fonts (no Google Fonts request) |
 | `assets/og/` | 1200x630 Facebook/WhatsApp share images |
+| `assets/logo/` | Badge and horizontal logos (SVG) |
+| `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `logo.png` | Icons made from the logo |
 
 The top bar, footer, contact block, enquiry form and phone call bar are repeated in every page.
 If you change one, change it everywhere (search for the same text across the folder).
@@ -27,10 +29,11 @@ The business details in the JSON-LD (name, phone, hours, area) must match Google
 
 ## Business details used everywhere
 
-- Name: Lee Vallett Handyman and Gardening
+- Name: Lee Vallett Handyman and Gardens (the JSON-LD also lists the old "…and Gardening" as an alternate name)
 - Phone: 07946 408165 (+447946408165)
 - Email: leevalletthandyman@gmail.com
 - Hours: every day, 8am to 8pm
+- Colours: navy #052637, green #255F2D, cream #FCF4E5 (from the logo)
 - Area: Sheffield and South Yorkshire
 - Insurance: £2 million public liability
 
