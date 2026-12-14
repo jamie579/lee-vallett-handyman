@@ -250,12 +250,16 @@ h1.home-title{display:flex;flex-direction:column;}
 .faq details p{padding:0 0 1.1rem;max-width:46rem;}
 
 /* Contact */
+a[href^="mailto:"]{overflow-wrap:anywhere;}
 .contact-details{margin-top:1.2rem;border-top:1px solid var(--line);}
 .contact-row{display:flex;gap:1.5rem;padding:.95rem 0;border-bottom:1px solid var(--line);align-items:baseline;}
 .contact-row dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:var(--muted);min-width:5.5rem;}
 .contact-row dd{font-size:1.05rem;font-weight:500;}
 .contact-row a{text-decoration:none;border-bottom:1.5px solid var(--ochre);padding-bottom:1px;}
 .contact-row a:hover{color:var(--ochre-text);}
+@media (max-width:27rem){
+  .contact-row{display:block;padding:.75rem 0;}
+}
 
 /* Enquiry form */
 .enquiry-head{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,5vw,1.9rem);color:var(--pine-deep);}
