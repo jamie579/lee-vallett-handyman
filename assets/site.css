@@ -50,16 +50,37 @@ a{color:inherit;}
 .brand{display:block;line-height:0;}
 .brand img{height:2.9rem;width:auto;}
 @media (min-width:800px){.brand img{height:3.4rem;}}
-.nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;}
-.nav a{
+.nav > ul{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.3rem;}
+.nav a,.nav summary{
+  display:flex;align-items:center;min-height:2.75rem;
   text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);
   padding:.25rem 0;border-bottom:2px solid transparent;
 }
-.nav a:hover{border-bottom-color:var(--ochre);}
-.nav a[aria-current="page"]{border-bottom-color:var(--pine);color:var(--pine-deep);}
+.nav details{position:relative;}
+.nav summary{list-style:none;cursor:pointer;gap:.45em;}
+.nav summary::-webkit-details-marker{display:none;}
+.nav summary::after{
+  content:"";width:.42em;height:.42em;margin-top:-.2em;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+.nav details[open] summary::after{transform:rotate(225deg);margin-top:.2em;}
+.nav summary:hover,.nav details[open] summary,.nav > ul > li > a:hover{border-bottom-color:var(--ochre);}
+.nav a[aria-current="page"],.nav details:has([aria-current="page"]) summary{
+  border-bottom-color:var(--pine);color:var(--pine-deep);
+}
+.nav details ul{
+  position:absolute;z-index:5;top:100%;left:-.75rem;min-width:11rem;padding:.3rem;
+  background:#FFFCF6;border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 .4rem 1rem rgba(5,38,55,.1);
+}
+.nav details a{padding:.55rem .65rem;border:0;border-radius:2px;}
+.nav details a:hover,.nav details a:focus-visible{background:var(--sage);}
+.nav details a[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em;}
 @media (max-width:699px){
-  .nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  .nav ul{flex-wrap:nowrap;white-space:nowrap;padding-bottom:.2rem;}
+  .nav{width:100%;}
+  .nav > ul{justify-content:space-between;gap:0 .25rem;}
+  .nav > ul > li > a,.nav summary{font-size:clamp(.85rem,3.8vw,.95rem);}
+  .nav > ul > li:nth-child(2) ul{left:50%;transform:translateX(-50%);}
 }
 
 /* Home hero */

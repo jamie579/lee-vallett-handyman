@@ -1,5 +1,24 @@
 /* Lee Vallett Handyman and Gardening: shared script for every page */
 
+/* Native disclosures handle taps and keyboard activation without JavaScript. */
+(function () {
+  function closeOtherMenus(event) {
+    document.querySelectorAll('.nav details[open]').forEach(function (menu) {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  }
+  document.addEventListener('click', closeOtherMenus);
+  document.addEventListener('focusin', closeOtherMenus);
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var menu = document.querySelector('.nav details[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
+
 /* Visitor counting (GoatCounter: free, no cookies).
    1. Create a site at https://www.goatcounter.com with the code below.
    2. Put the code here, e.g. 'leevallett'. Leave it empty to switch counting off.
